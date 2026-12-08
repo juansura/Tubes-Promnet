@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dewantara IT Club – SMK Tamansiswa 2 Jakarta</title>
+  <meta name="description" content="DITC adalah klub IT SMK Tamansiswa 2 Jakarta untuk belajar jaringan, cloud, dan keamanan siber secara langsung di lab.">
+
+  <!-- Tema awal (terang/gelap) dipasang sebelum halaman tampil agar tidak berkedip -->
+  <script>
+    try {
+      var t = localStorage.getItem('ditc-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS (sudah dikompilasi, tidak butuh internet/CDN) -->
+  <style id="tailwind">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Figtree,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:IBM Plex Mono,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-x-0{left:0;right:0}.inset-x-\[22px\]{left:22px;right:22px}.-top-\[17px\]{top:-17px}.left-0{left:0}.right-\[22px\]{right:22px}.top-0{top:0}.top-\[22px\]{top:22px}.top-\[66px\]{top:66px}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mb-3\.5{margin-bottom:.875rem}.mb-5{margin-bottom:1.25rem}.mb-8{margin-bottom:2rem}.mb-\[30px\]{margin-bottom:30px}.mt-1{margin-top:.25rem}.mt-11{margin-top:2.75rem}.mt-14{margin-top:3.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-\[52px\]{margin-top:52px}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-8{height:2rem}.h-\[46px\]{height:46px}.h-\[66px\]{height:66px}.min-h-14{min-height:3.5rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-8{width:2rem}.w-\[46px\]{width:46px}.w-full{width:100%}.min-w-\[72px\]{min-width:72px}.max-w-\[10ch\]{max-width:10ch}.max-w-\[1120px\]{max-width:1120px}.max-w-\[16ch\]{max-width:16ch}.max-w-\[46ch\]{max-width:46ch}.max-w-\[48ch\]{max-width:48ch}.max-w-\[56ch\]{max-width:56ch}.flex-none{flex:none}.-rotate-6{--tw-rotate:-6deg}.-rotate-6,.-rotate-\[1\.5deg\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-\[1\.5deg\]{--tw-rotate:-1.5deg}.rotate-\[4deg\]{--tw-rotate:4deg}.rotate-\[4deg\],.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.list-none{list-style-type:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-2\.5{gap:.625rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.gap-\[18px\]{gap:18px}.gap-\[26px\]{gap:26px}.gap-x-\[22px\]{-moz-column-gap:22px;column-gap:22px}.gap-y-10{row-gap:2.5rem}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[\.14em\]{border-radius:.14em}.rounded-\[10px\]{border-radius:10px}.rounded-\[14px\]{border-radius:14px}.rounded-\[20px\]{border-radius:20px}.rounded-\[22px\]{border-radius:22px}.rounded-\[26px\]{border-radius:26px}.rounded-\[30px\]{border-radius:30px}.rounded-\[32px\]{border-radius:32px}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-y-2{border-top-width:2px;border-bottom-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-r-2{border-right-width:2px}.border-edge{--tw-border-opacity:1;border-color:rgb(var(--edge)/var(--tw-border-opacity,1))}.border-line{--tw-border-opacity:1;border-color:rgb(var(--line)/var(--tw-border-opacity,1))}.border-navy{--tw-border-opacity:1;border-color:rgb(14 26 43/var(--tw-border-opacity,1))}.border-white\/25{border-color:hsla(0,0%,100%,.25)}.bg-amber{--tw-bg-opacity:1;background-color:rgb(255 138 31/var(--tw-bg-opacity,1))}.bg-blue{--tw-bg-opacity:1;background-color:rgb(27 77 255/var(--tw-bg-opacity,1))}.bg-card{--tw-bg-opacity:1;background-color:rgb(var(--card)/var(--tw-bg-opacity,1))}.bg-card\/80{background-color:rgb(var(--card)/.8)}.bg-ink{--tw-bg-opacity:1;background-color:rgb(var(--ink)/var(--tw-bg-opacity,1))}.bg-lime{--tw-bg-opacity:1;background-color:rgb(205 242 74/var(--tw-bg-opacity,1))}.bg-navy{--tw-bg-opacity:1;background-color:rgb(14 26 43/var(--tw-bg-opacity,1))}.bg-paper{--tw-bg-opacity:1;background-color:rgb(var(--paper)/var(--tw-bg-opacity,1))}.bg-paper\/90{background-color:rgb(var(--paper)/.9)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.p-\[22px\]{padding:22px}.p-\[26px\]{padding:26px}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-\[\.14em\]{padding-left:.14em;padding-right:.14em}.px-\[15px\]{padding-left:15px;padding-right:15px}.px-\[22px\]{padding-left:22px;padding-right:22px}.px-\[26px\]{padding-left:26px;padding-right:26px}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.py-\[13px\]{padding-top:13px;padding-bottom:13px}.py-\[14px\]{padding-top:14px;padding-bottom:14px}.py-\[15px\]{padding-top:15px;padding-bottom:15px}.py-\[52px\]{padding-top:52px;padding-bottom:52px}.pb-14{padding-bottom:3.5rem}.pb-16{padding-bottom:4rem}.pb-5{padding-bottom:1.25rem}.pb-\[22px\]{padding-bottom:22px}.pl-\[30px\]{padding-left:30px}.pt-10{padding-top:2.5rem}.pt-16{padding-top:4rem}.pt-3\.5{padding-top:.875rem}.pt-\[18px\]{padding-top:18px}.pt-\[72px\]{padding-top:72px}.text-center{text-align:center}.font-display{font-family:Bricolage Grotesque,Georgia,sans-serif}.font-mono{font-family:IBM Plex Mono,ui-monospace,monospace}.font-sans{font-family:Figtree,system-ui,sans-serif}.text-\[13\.5px\]{font-size:13.5px}.text-\[13px\]{font-size:13px}.text-\[14\.5px\]{font-size:14.5px}.text-\[15\.5px\]{font-size:15.5px}.text-\[15px\]{font-size:15px}.text-\[17px\]{font-size:17px}.text-\[19px\]{font-size:19px}.text-\[22px\]{font-size:22px}.text-\[23px\]{font-size:23px}.text-\[26px\]{font-size:26px}.text-\[28px\]{font-size:28px}.text-\[clamp\(20px\2c 2\.6vw\2c 28px\)\]{font-size:clamp(20px,2.6vw,28px)}.text-\[clamp\(32px\2c 4\.6vw\2c 52px\)\]{font-size:clamp(32px,4.6vw,52px)}.text-\[clamp\(36px\2c 4\.4vw\2c 58px\)\]{font-size:clamp(36px,4.4vw,58px)}.text-\[clamp\(46px\2c 7\.6vw\2c 96px\)\]{font-size:clamp(46px,7.6vw,96px)}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.not-italic{font-style:normal}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.65\]{line-height:1.65}.leading-none{line-height:1}.leading-normal{line-height:1.5}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[-0\.025em\]{letter-spacing:-.025em}.tracking-\[-0\.035em\]{letter-spacing:-.035em}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-tight{letter-spacing:-.025em}.text-ink{--tw-text-opacity:1;color:rgb(var(--ink)/var(--tw-text-opacity,1))}.text-lime{--tw-text-opacity:1;color:rgb(205 242 74/var(--tw-text-opacity,1))}.text-link{--tw-text-opacity:1;color:rgb(var(--link)/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(var(--muted)/var(--tw-text-opacity,1))}.text-navy{--tw-text-opacity:1;color:rgb(14 26 43/var(--tw-text-opacity,1))}.text-paper{--tw-text-opacity:1;color:rgb(var(--paper)/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-\[10px_10px_0_rgb\(var\(--sh\)\)\]{--tw-shadow:10px 10px 0 rgb(var(--sh));--tw-shadow-colored:10px 10px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[4px_4px_0_\#1B4DFF\]{--tw-shadow:4px 4px 0 #1b4dff;--tw-shadow-colored:4px 4px 0 var(--tw-shadow-color)}.shadow-\[4px_4px_0_\#1B4DFF\],.shadow-\[4px_4px_0_rgb\(var\(--sh\)\)\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[4px_4px_0_rgb\(var\(--sh\)\)\]{--tw-shadow:4px 4px 0 rgb(var(--sh));--tw-shadow-colored:4px 4px 0 var(--tw-shadow-color)}.shadow-\[6px_6px_0_rgb\(var\(--sh\)\)\]{--tw-shadow:6px 6px 0 rgb(var(--sh));--tw-shadow-colored:6px 6px 0 var(--tw-shadow-color)}.shadow-\[6px_6px_0_rgb\(var\(--sh\)\)\],.shadow-\[8px_8px_0_\#1B4DFF\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[8px_8px_0_\#1B4DFF\]{--tw-shadow:8px 8px 0 #1b4dff;--tw-shadow-colored:8px 8px 0 var(--tw-shadow-color)}.shadow-\[9px_9px_0_rgb\(var\(--sh\)\)\]{--tw-shadow:9px 9px 0 rgb(var(--sh));--tw-shadow-colored:9px 9px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-150,.transition-transform{transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.before\:absolute:before{content:var(--tw-content);position:absolute}.before\:left-0:before{content:var(--tw-content);left:0}.before\:top-\[\.42em\]:before{content:var(--tw-content);top:.42em}.before\:h-3\.5:before{content:var(--tw-content);height:.875rem}.before\:w-3\.5:before{content:var(--tw-content);width:.875rem}.before\:rotate-\[8deg\]:before{content:var(--tw-content);--tw-rotate:8deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.before\:rounded:before{content:var(--tw-content);border-radius:.25rem}.before\:border-2:before{content:var(--tw-content);border-width:2px}.before\:border-current:before{content:var(--tw-content);border-color:currentColor}.before\:bg-lime:before{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(205 242 74/var(--tw-bg-opacity,1))}.before\:content-\[\'\'\]:before{--tw-content:"";content:var(--tw-content)}.after\:mx-7:after{content:var(--tw-content);margin-left:1.75rem;margin-right:1.75rem}.after\:text-blue:after{content:var(--tw-content);--tw-text-opacity:1;color:rgb(27 77 255/var(--tw-text-opacity,1))}.after\:content-\[\'\2726\'\]:after{--tw-content:"✦";content:var(--tw-content)}.hover\:-translate-x-0\.5:hover{--tw-translate-x:-0.125rem}.hover\:-translate-x-0\.5:hover,.hover\:-translate-x-\[3px\]:hover{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:-translate-x-\[3px\]:hover{--tw-translate-x:-3px}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem}.hover\:-translate-y-0\.5:hover,.hover\:-translate-y-\[5px\]:hover{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:-translate-y-\[5px\]:hover{--tw-translate-y:-5px}.hover\:bg-ink:hover{--tw-bg-opacity:1;background-color:rgb(var(--ink)/var(--tw-bg-opacity,1))}.hover\:bg-lime:hover{--tw-bg-opacity:1;background-color:rgb(205 242 74/var(--tw-bg-opacity,1))}.hover\:text-navy:hover{--tw-text-opacity:1;color:rgb(14 26 43/var(--tw-text-opacity,1))}.hover\:text-paper:hover{--tw-text-opacity:1;color:rgb(var(--paper)/var(--tw-text-opacity,1))}.hover\:shadow-\[6px_6px_0_\#1B4DFF\]:hover{--tw-shadow:6px 6px 0 #1b4dff;--tw-shadow-colored:6px 6px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.hover\:shadow-\[6px_6px_0_rgb\(var\(--sh\)\)\]:hover{--tw-shadow:6px 6px 0 rgb(var(--sh));--tw-shadow-colored:6px 6px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.hover\:shadow-\[8px_9px_0_rgb\(var\(--sh\)\)\]:hover{--tw-shadow:8px 9px 0 rgb(var(--sh));--tw-shadow-colored:8px 9px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.active\:translate-x-\[3px\]:active{--tw-translate-x:3px}.active\:translate-x-\[3px\]:active,.active\:translate-y-\[3px\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:translate-y-\[3px\]:active{--tw-translate-y:3px}.active\:shadow-\[1px_1px_0_rgb\(var\(--sh\)\)\]:active{--tw-shadow:1px 1px 0 rgb(var(--sh));--tw-shadow-colored:1px 1px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.group[open] .group-open\:rotate-\[135deg\]{--tw-rotate:135deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group[open] .group-open\:bg-lime{--tw-bg-opacity:1;background-color:rgb(205 242 74/var(--tw-bg-opacity,1))}.group[open] .group-open\:text-navy{--tw-text-opacity:1;color:rgb(14 26 43/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:p-\[34px\]{padding:34px}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\:border-b-0{border-bottom-width:0}.md\:p-\[52px\]{padding:52px}.md\:py-24{padding-top:6rem;padding-bottom:6rem}.md\:py-\[76px\]{padding-top:76px;padding-bottom:76px}.md\:pb-24{padding-bottom:6rem}.md\:last\:border-r-0:last-child{border-right-width:0}}@media (min-width:1024px){.lg\:static{position:static}.lg\:block{display:block}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-\[1\.05fr_1fr\]{grid-template-columns:1.05fr 1fr}.lg\:grid-cols-\[1\.1fr_2fr\]{grid-template-columns:1.1fr 2fr}.lg\:grid-cols-\[1fr_1\.25fr\]{grid-template-columns:1fr 1.25fr}.lg\:flex-row{flex-direction:row}.lg\:gap-0\.5{gap:.125rem}.lg\:gap-16{gap:4rem}.lg\:border-0{border-width:0}.lg\:bg-transparent{background-color:transparent}.lg\:p-0{padding:0}}.\[\&\:\:-webkit-details-marker\]\:hidden::-webkit-details-marker{display:none}.\[\&\:nth-child\(2n\)\]\:border-r-0:nth-child(2n){border-right-width:0}@media (min-width:768px){.md\:\[\&\:nth-child\(2n\)\]\:border-r-2:nth-child(2n){border-right-width:2px}}.\[\&\:nth-child\(n\+3\)\]\:border-b-0:nth-child(n+3){border-bottom-width:0}
+  </style>
+
+  <!-- CSS tambahan: tema, animasi, diagram SVG -->
+  <style>
+    /* ==========================================================================
+       DITC (Tailwind) — CSS tambahan
+       Tailwind mengurus layout & komponen. File ini hanya berisi hal yang tidak
+       praktis ditulis sebagai utility: variabel warna tema, keyframes, dan SVG.
+       ========================================================================== */
+
+    /* Warna dalam format "R G B" supaya bisa dipakai Tailwind dengan opacity (bg-paper/90) */
+    :root {
+      --paper: 234 240 246; --card: 255 255 255; --ink: 14 26 43; --muted: 81 96 122;
+      --line: 201 213 228; --edge: 14 26 43; --sh: 14 26 43; --link: 27 77 255;
+    }
+    html.dark {
+      --paper: 10 20 36; --card: 18 32 57; --ink: 234 241 251; --muted: 155 170 196;
+      --line: 27 44 74; --edge: 74 99 150; --sh: 2 6 13; --link: 205 242 74;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      background-color: rgb(var(--paper));
+      background-image:
+        linear-gradient(rgb(var(--line) / .7) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(var(--line) / .7) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: #CDF24A; color: #0E1A2B; }
+    :focus-visible { outline: 3px solid #1B4DFF; outline-offset: 3px; border-radius: 6px; }
+
+    /* Header & menu */
+    header.scrolled { border-bottom-color: rgb(var(--edge)); box-shadow: 0 4px 0 -2px rgb(var(--sh)); }
+    .menu a.on { background: rgb(var(--ink)); color: rgb(var(--paper)); }
+
+    /* Elemen melayang (dibuat oleh app.js) */
+    .progress {
+      position: fixed; top: 0; left: 0; height: 4px; width: 100%; z-index: 100;
+      background: linear-gradient(90deg, #1B4DFF, #CDF24A);
+      transform: scaleX(0); transform-origin: left; pointer-events: none;
+    }
+    .to-top {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 48px; height: 48px;
+      border-radius: 14px; background: #CDF24A; color: #0E1A2B; border: 2px solid rgb(var(--edge));
+      box-shadow: 3px 3px 0 rgb(var(--sh)); font: 800 20px 'Bricolage Grotesque', sans-serif; cursor: pointer;
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s, transform .25s;
+    }
+    .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+    .to-top:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 rgb(var(--sh)); }
+
+    /* Diagram topologi (SVG) */
+    .cable { stroke: #1B4DFF; stroke-width: 3; fill: none; stroke-linecap: round; }
+    html.dark .cable { stroke: #5B82FF; }
+    .pkt { fill: #FF8A1F; }
+    .node { cursor: pointer; outline: none; }
+    .node rect {
+      fill: rgb(var(--card)); stroke: rgb(var(--edge)); stroke-width: 2.5;
+      transition: fill .2s, transform .25s; transform-box: fill-box; transform-origin: center;
+    }
+    .node text { font: 600 13px 'Figtree', sans-serif; fill: rgb(var(--ink)); text-anchor: middle; pointer-events: none; }
+    .node:hover rect, .node:focus-visible rect, .node.active rect { fill: #CDF24A; transform: scale(1.06); }
+    .node:hover text, .node:focus-visible text, .node.active text { fill: #0E1A2B; }
+
+    /* Pita teknologi berjalan */
+    .marquee .track { display: inline-flex; animation: slide 32s linear infinite; }
+    .marquee:hover .track { animation-play-state: paused; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* Roadmap & ajakan bergabung */
+    .dash { background: repeating-linear-gradient(90deg, #1B4DFF 0 14px, transparent 14px 24px); }
+    .ping { animation: ping 2.2s ease-out infinite; }
+    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgb(205 242 74 / .7); } 70%, 100% { box-shadow: 0 0 0 16px transparent; } }
+    .dots { background-image: radial-gradient(circle, rgba(14, 26, 43, .14) 2px, transparent 2.5px); background-size: 22px 22px; }
+
+    /* Animasi muncul saat scroll (kelas dipasang oleh app.js) */
+    .pre { opacity: 0; transform: translateY(24px); }
+    .show { animation: rise .7s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .pre { opacity: 1; transform: none; }
+    }
+    @media print { .pre { opacity: 1 !important; transform: none !important; } header, .to-top, .progress, .marquee { display: none; } }
+  </style>
+</head>
+<body class="font-sans leading-[1.65] text-ink">
+
+  <!-- ============ NAVIGASI ============ -->
+  <header class="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md transition">
+    <div class="mx-auto max-w-[1120px] px-[22px]">
+      <nav class="flex h-[66px] items-center justify-between gap-2.5" aria-label="Navigasi utama">
+        <a href="#beranda" class="flex items-center gap-2.5 font-display text-[22px] font-extrabold">
+          <i class="grid h-8 w-8 -rotate-6 place-items-center rounded-[10px] border-2 border-edge bg-blue font-display text-[15px] font-extrabold not-italic text-white">D</i>DITC
+        </a>
+        <ul id="menu" class="menu absolute inset-x-0 top-[66px] hidden flex-col gap-1 border-b-2 border-edge bg-paper px-[22px] pb-5 pt-3.5 lg:static lg:flex lg:flex-row lg:gap-0.5 lg:border-0 lg:bg-transparent lg:p-0">
+          <li><a href="#beranda" class="block rounded-full px-3 py-2 text-[15px] font-medium text-muted transition hover:bg-ink hover:text-paper">Beranda</a></li>
+          <li><a href="#tentang" class="block rounded-full px-3 py-2 text-[15px] font-medium text-muted transition hover:bg-ink hover:text-paper">Tentang</a></li>
+          <li><a href="#roadmap" class="block rounded-full px-3 py-2 text-[15px] font-medium text-muted transition hover:bg-ink hover:text-paper">Roadmap</a></li>
+          <li><a href="#skill" class="block rounded-full px-3 py-2 text-[15px] font-medium text-muted transition hover:bg-ink hover:text-paper">Skill</a></li>
+          <li><a href="#lab" class="block rounded-full px-3 py-2 text-[15px] font-medium text-muted transition hover:bg-ink hover:text-paper">Lab</a></li>
+          <li><a href="#mitra" class="block rounded-full px-3 py-2 text-[15px] font-medium text-muted transition hover:bg-ink hover:text-paper">Mitra</a></li>
+          <li><a href="#pamong" class="block rounded-full px-3 py-2 text-[15px] font-medium text-muted transition hover:bg-ink hover:text-paper">Pamong</a></li>
+          <li><a href="#agenda" class="block rounded-full px-3 py-2 text-[15px] font-medium text-muted transition hover:bg-ink hover:text-paper">Agenda</a></li>
+        </ul>
+        <div class="flex gap-2.5">
+          <button id="themeToggle" type="button" class="h-10 w-10 rounded-xl border-2 border-edge bg-card text-lg leading-none text-ink hover:bg-lime hover:text-navy" aria-label="Ganti tema">☾</button>
+          <button id="burger" type="button" class="h-10 rounded-xl border-2 border-edge bg-card px-3.5 text-sm font-semibold text-ink hover:bg-lime hover:text-navy lg:hidden" aria-expanded="false" aria-controls="menu">Menu</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ BERANDA ============ -->
+    <section id="beranda" class="pb-14 pt-[72px]">
+      <div class="mx-auto max-w-[1120px] px-[22px]">
+        <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+          <div>
+            <h1 class="font-display text-[clamp(46px,7.6vw,96px)] font-extrabold leading-none tracking-[-0.035em]">Belajar jaringan <em class="inline-block -rotate-[1.5deg] rounded-[.14em] bg-lime px-[.14em] not-italic text-navy">langsung</em> di lab, bukan cuma teori.</h1>
+            <p class="mb-8 mt-6 max-w-[46ch] text-[19px] text-muted">Dewantara IT Club (DITC) adalah wadah siswa TKJ SMK Tamansiswa 2 Jakarta untuk praktik infrastruktur jaringan, cloud computing, dan keamanan siber.</p>
+            <div class="flex flex-wrap gap-3.5">
+              <a class="inline-flex items-center justify-center rounded-[14px] border-2 px-[26px] py-[14px] font-semibold transition duration-150 border-navy bg-lime text-navy shadow-[4px_4px_0_rgb(var(--sh))] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_rgb(var(--sh))] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_rgb(var(--sh))]" href="https://docs.google.com/forms/d/e/1FAIpQLSddHNS0xoYC4Gqol7Kh5zM2cW48RZB6Rob79ikMajCGiUmxtQ/viewform" target="_blank" rel="noopener">Gabung DITC</a>
+              <a class="inline-flex items-center justify-center rounded-[14px] border-2 px-[26px] py-[14px] font-semibold transition duration-150 border-edge text-ink hover:bg-ink hover:text-paper" href="#roadmap">Lihat kurikulum</a>
+            </div>
+          </div>
+
+          <div class="relative rounded-[26px] border-2 border-edge bg-card p-4 shadow-[9px_9px_0_rgb(var(--sh))]">
+            <span class="absolute -top-[17px] right-[22px] rotate-[4deg] rounded-full border-2 border-navy bg-lime px-3.5 py-1 text-[13px] font-semibold text-navy">Lab buka tiap Sabtu</span>
+            <svg viewBox="0 0 420 330" class="block w-full" role="img" aria-label="Diagram topologi lab DITC">
+              <g class="cable">
+                <path id="p1" d="M210 70 L210 150"/>
+                <path id="p2" d="M210 150 L80 240"/>
+                <path id="p3" d="M210 150 L210 240"/>
+                <path id="p4" d="M210 150 L340 240"/>
+              </g>
+              <circle class="pkt" r="6"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+              <circle class="pkt" r="6"><animateMotion dur="2.9s" begin="-1s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+              <circle class="pkt" r="6"><animateMotion dur="2.1s" begin="-.5s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+              <circle class="pkt" r="6"><animateMotion dur="3.2s" begin="-2s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+              <g class="node" tabindex="0" data-t="Internet|Jalur keluar lab lewat ISP mitra (PT. Skyline)."><rect x="150" y="20" width="120" height="50" rx="14"/><text x="210" y="50">Internet</text></g>
+              <g class="node" tabindex="0" data-t="MikroTik CCR|Core router: routing, NAT, firewall, dan DHCP untuk seluruh lab."><rect x="150" y="125" width="120" height="50" rx="14"/><text x="210" y="155">Router CCR</text></g>
+              <g class="node" tabindex="0" data-t="Cisco Catalyst|Switch Layer 2/3 untuk latihan VLAN dan inter-VLAN routing."><rect x="20" y="240" width="120" height="50" rx="14"/><text x="80" y="270">Switch</text></g>
+              <g class="node" tabindex="0" data-t="Proxmox|Server fisik untuk puluhan VM dan container milik siswa."><rect x="150" y="240" width="120" height="50" rx="14"/><text x="210" y="270">Server VM</text></g>
+              <g class="node" tabindex="0" data-t="Access Point|Simulasi hotspot dan RADIUS server dengan UniFi atau MikroTik."><rect x="280" y="240" width="120" height="50" rx="14"/><text x="340" y="270">Access Point</text></g>
+            </svg>
+            <div id="tip" class="mt-3 min-h-14 rounded-xl bg-navy px-[15px] py-[13px] font-mono text-[13px] leading-normal text-white" aria-live="polite"><b class="text-lime">$</b> arahkan kursor ke perangkat untuk melihat fungsinya</div>
+          </div>
+        </div>
+
+        <div id="stats" class="mt-14 grid grid-cols-2 overflow-hidden rounded-[22px] border-2 border-edge bg-card shadow-[6px_6px_0_rgb(var(--sh))] md:grid-cols-4">
+          <div class="border-b-2 border-r-2 border-edge px-[22px] py-7 [&:nth-child(2n)]:border-r-0 [&:nth-child(n+3)]:border-b-0 md:border-b-0 md:[&:nth-child(2n)]:border-r-2 md:last:border-r-0"><strong data-n="40" class="block font-display text-[clamp(36px,4.4vw,58px)] font-extrabold leading-none tracking-[-0.03em]">40+</strong><span class="text-[14.5px] text-muted">siswa anggota aktif</span></div>
+          <div class="border-b-2 border-r-2 border-edge px-[22px] py-7 [&:nth-child(2n)]:border-r-0 [&:nth-child(n+3)]:border-b-0 md:border-b-0 md:[&:nth-child(2n)]:border-r-2 md:last:border-r-0"><strong data-n="100" class="block font-display text-[clamp(36px,4.4vw,58px)] font-extrabold leading-none tracking-[-0.03em]">100+</strong><span class="text-[14.5px] text-muted">jam praktik lab</span></div>
+          <div class="border-b-2 border-r-2 border-edge px-[22px] py-7 [&:nth-child(2n)]:border-r-0 [&:nth-child(n+3)]:border-b-0 md:border-b-0 md:[&:nth-child(2n)]:border-r-2 md:last:border-r-0"><strong data-n="30" class="block font-display text-[clamp(36px,4.4vw,58px)] font-extrabold leading-none tracking-[-0.03em]">30+</strong><span class="text-[14.5px] text-muted">modul &amp; topologi lab</span></div>
+          <div class="border-b-2 border-r-2 border-edge px-[22px] py-7 [&:nth-child(2n)]:border-r-0 [&:nth-child(n+3)]:border-b-0 md:border-b-0 md:[&:nth-child(2n)]:border-r-2 md:last:border-r-0"><strong data-n="100" data-s="%" class="block font-display text-[clamp(36px,4.4vw,58px)] font-extrabold leading-none tracking-[-0.03em]">100%</strong><span class="text-[14.5px] text-muted">pengalaman hands-on</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PITA TEKNOLOGI ============ -->
+    <div class="marquee overflow-hidden whitespace-nowrap border-y-2 border-navy bg-lime py-[15px] font-display text-[clamp(20px,2.6vw,28px)] font-extrabold tracking-tight text-navy" aria-hidden="true">
+      <div class="track"><span class="after:mx-7 after:text-blue after:content-['✦']">MikroTik</span><span class="after:mx-7 after:text-blue after:content-['✦']">Cisco</span><span class="after:mx-7 after:text-blue after:content-['✦']">Proxmox</span><span class="after:mx-7 after:text-blue after:content-['✦']">Linux</span><span class="after:mx-7 after:text-blue after:content-['✦']">Fortinet</span><span class="after:mx-7 after:text-blue after:content-['✦']">Red Hat</span><span class="after:mx-7 after:text-blue after:content-['✦']">VLAN</span><span class="after:mx-7 after:text-blue after:content-['✦']">Firewall</span><span class="after:mx-7 after:text-blue after:content-['✦']">Cloud</span><span class="after:mx-7 after:text-blue after:content-['✦']">Cyber Security</span><span class="after:mx-7 after:text-blue after:content-['✦']">Wireless</span><span class="after:mx-7 after:text-blue after:content-['✦']">MTCNA</span><span class="after:mx-7 after:text-blue after:content-['✦']">MikroTik</span><span class="after:mx-7 after:text-blue after:content-['✦']">Cisco</span><span class="after:mx-7 after:text-blue after:content-['✦']">Proxmox</span><span class="after:mx-7 after:text-blue after:content-['✦']">Linux</span><span class="after:mx-7 after:text-blue after:content-['✦']">Fortinet</span><span class="after:mx-7 after:text-blue after:content-['✦']">Red Hat</span><span class="after:mx-7 after:text-blue after:content-['✦']">VLAN</span><span class="after:mx-7 after:text-blue after:content-['✦']">Firewall</span><span class="after:mx-7 after:text-blue after:content-['✦']">Cloud</span><span class="after:mx-7 after:text-blue after:content-['✦']">Cyber Security</span><span class="after:mx-7 after:text-blue after:content-['✦']">Wireless</span><span class="after:mx-7 after:text-blue after:content-['✦']">MTCNA</span></div>
+    </div>
+
+    <!-- ============ TENTANG / FAQ ============ -->
+    <section id="tentang" class="py-16 md:py-24">
+      <div class="mx-auto max-w-[1120px] px-[22px] grid items-start gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+        <div>
+          <h2 class="max-w-[16ch] font-display text-[clamp(32px,4.6vw,52px)] font-extrabold leading-[1.05] tracking-[-0.025em]">Pertanyaan yang sering muncul</h2>
+          <p class="lead mt-4 max-w-[56ch] text-[17px] text-muted">Ringkasan seputar keanggotaan dan kegiatan DITC. Masih bingung? Tanyakan langsung ke pamong di lab.</p>
+        </div>
+        <div id="faqList">
+          <details class="group mb-3.5 overflow-hidden rounded-2xl border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))]" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3.5 px-6 py-5 font-semibold group-open:bg-lime group-open:text-navy [&::-webkit-details-marker]:hidden">Siapa saja yang bisa bergabung?<span class="font-display text-[26px] leading-none transition-transform duration-300 group-open:rotate-[135deg]">+</span></summary>
+            <p class="px-6 pb-[22px] pt-[18px] text-muted">Seluruh siswa SMK Tamansiswa 2 Jakarta yang berminat di bidang teknologi informasi, khususnya jurusan TKJ.</p>
+          </details>
+          <details class="group mb-3.5 overflow-hidden rounded-2xl border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))]">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3.5 px-6 py-5 font-semibold group-open:bg-lime group-open:text-navy [&::-webkit-details-marker]:hidden">Apakah pemula tanpa dasar coding atau jaringan boleh ikut?<span class="font-display text-[26px] leading-none transition-transform duration-300 group-open:rotate-[135deg]">+</span></summary>
+            <p class="px-6 pb-[22px] pt-[18px] text-muted">Boleh. Kurikulum DITC dirancang dari nol (Phase 01) dan naik tingkat secara bertahap hingga intensif.</p>
+          </details>
+          <details class="group mb-3.5 overflow-hidden rounded-2xl border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))]">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3.5 px-6 py-5 font-semibold group-open:bg-lime group-open:text-navy [&::-webkit-details-marker]:hidden">Apakah kegiatan DITC dipungut biaya?<span class="font-display text-[26px] leading-none transition-transform duration-300 group-open:rotate-[135deg]">+</span></summary>
+            <p class="px-6 pb-[22px] pt-[18px] text-muted">Tidak. Fasilitas laboratorium, modul belajar, dan bimbingan mentor gratis untuk anggota DITC.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROADMAP ============ -->
+    <section id="roadmap" class="py-16 md:py-24 border-y-2 border-edge bg-card/80">
+      <div class="mx-auto max-w-[1120px] px-[22px]">
+        <h2 class="max-w-[16ch] font-display text-[clamp(32px,4.6vw,52px)] font-extrabold leading-[1.05] tracking-[-0.025em]">Jalur belajar dari nol</h2>
+        <p class="lead mt-4 max-w-[56ch] text-[17px] text-muted">Empat fase yang dilalui anggota. Kamu mulai dari Phase 01 dan naik ketika siap.</p>
+        <div class="relative mt-[52px] grid gap-x-[22px] gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="dash absolute inset-x-[22px] top-[22px] hidden h-1 lg:block"></div>
+          <div class="step relative pt-16"><span class="absolute left-0 top-0 grid h-[46px] w-[46px] place-items-center rounded-full border-2 border-edge font-display text-[17px] font-extrabold ping bg-lime text-navy">1</span><h3 class="mb-2 font-display text-[23px] font-extrabold leading-tight tracking-tight">Dasar jaringan</h3><p class="text-[15.5px] text-muted">Konsep IP, kabel, dan Cisco Packet Tracer untuk merancang topologi.</p></div>
+          <div class="step relative pt-16"><span class="absolute left-0 top-0 grid h-[46px] w-[46px] place-items-center rounded-full border-2 border-edge font-display text-[17px] font-extrabold bg-ink text-paper">2</span><h3 class="mb-2 font-display text-[23px] font-extrabold leading-tight tracking-tight">MikroTik</h3><p class="text-[15.5px] text-muted">RouterOS, routing, firewall, dan persiapan sertifikasi MTCNA.</p></div>
+          <div class="step relative pt-16"><span class="absolute left-0 top-0 grid h-[46px] w-[46px] place-items-center rounded-full border-2 border-edge font-display text-[17px] font-extrabold bg-ink text-paper">3</span><h3 class="mb-2 font-display text-[23px] font-extrabold leading-tight tracking-tight">Server &amp; cloud</h3><p class="text-[15.5px] text-muted">Administrasi Linux, shell scripting, dan virtualisasi dengan Proxmox.</p></div>
+          <div class="step relative pt-16"><span class="absolute left-0 top-0 grid h-[46px] w-[46px] place-items-center rounded-full border-2 border-edge font-display text-[17px] font-extrabold bg-ink text-paper">4</span><h3 class="mb-2 font-display text-[23px] font-extrabold leading-tight tracking-tight">Proyek nyata</h3><p class="text-[15.5px] text-muted">Wireless, manajemen bandwidth, dan PKL bersama mitra industri.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILL ============ -->
+    <section id="skill" class="py-16 md:py-24">
+      <div class="mx-auto max-w-[1120px] px-[22px]">
+        <h2 class="max-w-[16ch] font-display text-[clamp(32px,4.6vw,52px)] font-extrabold leading-[1.05] tracking-[-0.025em]">Dua kemampuan yang kami latih</h2>
+        <div class="mt-11 grid gap-[26px] md:grid-cols-2">
+          <div class="panel rounded-3xl border-2 p-[26px] shadow-[6px_6px_0_rgb(var(--sh))] sm:p-[34px] border-edge bg-card">
+            <h3 class="mb-5 font-display text-[28px] font-extrabold leading-tight">Keahlian teknis</h3>
+            <ul class="grid gap-3.5">
+              <li class="relative pl-[30px] before:absolute before:left-0 before:top-[.42em] before:h-3.5 before:w-3.5 before:rotate-[8deg] before:rounded before:border-2 before:border-current before:bg-lime before:content-['']">Arsitektur MikroTik RouterOS &amp; kesiapan MTCNA</li>
+              <li class="relative pl-[30px] before:absolute before:left-0 before:top-[.42em] before:h-3.5 before:w-3.5 before:rotate-[8deg] before:rounded before:border-2 before:border-current before:bg-lime before:content-['']">Desain topologi dan konfigurasi CLI di Cisco Packet Tracer</li>
+              <li class="relative pl-[30px] before:absolute before:left-0 before:top-[.42em] before:h-3.5 before:w-3.5 before:rotate-[8deg] before:rounded before:border-2 before:border-current before:bg-lime before:content-['']">Administrasi Linux enterprise &amp; shell scripting</li>
+              <li class="relative pl-[30px] before:absolute before:left-0 before:top-[.42em] before:h-3.5 before:w-3.5 before:rotate-[8deg] before:rounded before:border-2 before:border-current before:bg-lime before:content-['']">Infrastruktur server virtual &amp; cloud deployment</li>
+              <li class="relative pl-[30px] before:absolute before:left-0 before:top-[.42em] before:h-3.5 before:w-3.5 before:rotate-[8deg] before:rounded before:border-2 before:border-current before:bg-lime before:content-['']">Infrastruktur wireless &amp; manajemen bandwidth</li>
+            </ul>
+          </div>
+          <div class="panel rounded-3xl border-2 p-[26px] shadow-[6px_6px_0_rgb(var(--sh))] sm:p-[34px] border-navy bg-blue text-white">
+            <h3 class="mb-5 font-display text-[28px] font-extrabold leading-tight">Keahlian profesional</h3>
+            <ul class="grid gap-3.5">
+              <li class="relative pl-[30px] before:absolute before:left-0 before:top-[.42em] before:h-3.5 before:w-3.5 before:rotate-[8deg] before:rounded before:border-2 before:border-current before:bg-lime before:content-['']">Berpikir analitis &amp; troubleshooting cepat</li>
+              <li class="relative pl-[30px] before:absolute before:left-0 before:top-[.42em] before:h-3.5 before:w-3.5 before:rotate-[8deg] before:rounded before:border-2 before:border-current before:bg-lime before:content-['']">Dokumentasi teknis &amp; pemetaan jaringan</li>
+              <li class="relative pl-[30px] before:absolute before:left-0 before:top-[.42em] before:h-3.5 before:w-3.5 before:rotate-[8deg] before:rounded before:border-2 before:border-current before:bg-lime before:content-['']">Kolaborasi proyek IT &amp; kepemimpinan tim</li>
+              <li class="relative pl-[30px] before:absolute before:left-0 before:top-[.42em] before:h-3.5 before:w-3.5 before:rotate-[8deg] before:rounded before:border-2 before:border-current before:bg-lime before:content-['']">Etika siber &amp; komunikasi profesional</li>
+              <li class="relative pl-[30px] before:absolute before:left-0 before:top-[.42em] before:h-3.5 before:w-3.5 before:rotate-[8deg] before:rounded before:border-2 before:border-current before:bg-lime before:content-['']">Adaptif terhadap teknologi cloud &amp; AI</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LAB ============ -->
+    <section id="lab" class="py-16 md:py-24 border-y-2 border-edge bg-card/80">
+      <div class="mx-auto max-w-[1120px] px-[22px]">
+        <h2 class="max-w-[16ch] font-display text-[clamp(32px,4.6vw,52px)] font-extrabold leading-[1.05] tracking-[-0.025em]">Perangkat lab standar industri</h2>
+        <div class="mt-11 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+          <article class="tile rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] p-6"><div class="mb-3.5 grid h-12 w-12 place-items-center rounded-[14px] border-2 border-navy font-display text-xl font-extrabold bg-lime text-navy">R</div><h3 class="mb-2 font-display text-xl font-extrabold leading-tight">Core Router CCR</h3><p class="text-[15px] text-muted">MikroTik Cloud Core Router sebagai tulang punggung jaringan simulator lab.</p></article>
+          <article class="tile rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] p-6"><div class="mb-3.5 grid h-12 w-12 place-items-center rounded-[14px] border-2 border-navy font-display text-xl font-extrabold bg-amber text-navy">S</div><h3 class="mb-2 font-display text-xl font-extrabold leading-tight">Cisco Catalyst Switch</h3><p class="text-[15px] text-muted">Switch Layer 2/3 untuk konfigurasi VLAN dan inter-VLAN routing skala perusahaan.</p></article>
+          <article class="tile rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] p-6"><div class="mb-3.5 grid h-12 w-12 place-items-center rounded-[14px] border-2 border-navy font-display text-xl font-extrabold bg-blue text-white">P</div><h3 class="mb-2 font-display text-xl font-extrabold leading-tight">Rack Server Proxmox</h3><p class="text-[15px] text-muted">Server fisik berkinerja tinggi untuk puluhan VM dan container siswa.</p></article>
+          <article class="tile rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] p-6"><div class="mb-3.5 grid h-12 w-12 place-items-center rounded-[14px] border-2 border-navy font-display text-xl font-extrabold bg-white text-navy">W</div><h3 class="mb-2 font-display text-xl font-extrabold leading-tight">Enterprise Access Point</h3><p class="text-[15px] text-muted">Perangkat wireless UniFi atau MikroTik untuk simulasi hotspot dan RADIUS.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MITRA ============ -->
+    <section id="mitra" class="py-16 md:py-24">
+      <div class="mx-auto max-w-[1120px] px-[22px]">
+        <h2 class="max-w-[16ch] font-display text-[clamp(32px,4.6vw,52px)] font-extrabold leading-[1.05] tracking-[-0.025em]">Didukung industri dan akademi global</h2>
+        <p class="lead mt-4 max-w-[56ch] text-[17px] text-muted">Standar sertifikasi dan jalur penyaluran kerja untuk lulusan.</p>
+        <div class="mt-11 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+          <article class="tile rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] p-6"><h3 class="mb-2 font-display text-xl font-extrabold leading-tight">Samsung Tech Institute</h3><p class="text-[15px] text-muted">Pelatihan teknologi elektronik dan perangkat cerdas untuk standar manufaktur global.</p></article>
+          <article class="tile rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] p-6"><h3 class="mb-2 font-display text-xl font-extrabold leading-tight">MikroTik Academy</h3><p class="text-[15px] text-muted">Sertifikasi resmi MTCNA yang terintegrasi dengan kurikulum sekolah.</p></article>
+          <article class="tile rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] p-6"><h3 class="mb-2 font-display text-xl font-extrabold leading-tight">Fortinet Training Institute</h3><p class="text-[15px] text-muted">Keamanan siber: enterprise firewall, threat intelligence, dan cyber defense.</p></article>
+          <article class="tile rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] p-6"><h3 class="mb-2 font-display text-xl font-extrabold leading-tight">Red Hat Academy</h3><p class="text-[15px] text-muted">Kurikulum Linux enterprise untuk calon System Administrator dan Cloud Specialist.</p></article>
+          <article class="tile rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] p-6"><h3 class="mb-2 font-display text-xl font-extrabold leading-tight">PT. Skyline</h3><p class="text-[15px] text-muted">Penyedia internet (ISP) &amp; fiber optik untuk program PKL dan sinkronisasi kurikulum.</p></article>
+          <article class="tile rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] p-6"><h3 class="mb-2 font-display text-xl font-extrabold leading-tight">PT. Alpha Media Solution</h3><p class="text-[15px] text-muted">Solusi infrastruktur IT dan integrasi sistem jaringan enterprise.</p></article>
+          <article class="tile rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] p-6"><h3 class="mb-2 font-display text-xl font-extrabold leading-tight">PT. Multimedia Teknologi</h3><p class="text-[15px] text-muted">Mitra pengembangan teknologi komunikasi multimedia, server broadcast, dan jaringan.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAMONG ============ -->
+    <section id="pamong" class="py-16 md:py-24 border-y-2 border-edge bg-card/80">
+      <div class="mx-auto max-w-[1120px] px-[22px]">
+        <h2 class="max-w-[16ch] font-display text-[clamp(32px,4.6vw,52px)] font-extrabold leading-[1.05] tracking-[-0.025em]">Pamong yang mendampingi</h2>
+        <p class="lead mt-4 max-w-[56ch] text-[17px] text-muted">Pendidik dan instruktur profesional yang mengarahkan talenta muda DITC.</p>
+        <div class="mt-11 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+          <article class="mentor rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] flex gap-4 p-[22px]"><div class="grid h-14 w-14 flex-none place-items-center rounded-full border-2 border-navy font-display text-[22px] font-extrabold bg-amber text-navy">R</div><div><h3 class="font-display text-lg font-extrabold leading-tight">Ki Rohmat Tulloh, S.Pd., MM.</h3><small class="mb-2 mt-1 block text-[13.5px] font-semibold leading-snug text-link">Head of Master SMK Taman Siswa 2 Jakarta</small><p class="text-[14.5px] text-muted">Pembina Utama TKJ. Fokus pada pengembangan jurusan teknik komputer dan jaringan.</p></div></article>
+          <article class="mentor rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] flex gap-4 p-[22px]"><div class="grid h-14 w-14 flex-none place-items-center rounded-full border-2 border-navy font-display text-[22px] font-extrabold bg-lime text-navy">N</div><div><h3 class="font-display text-lg font-extrabold leading-tight">Nyi Rimay Kwartiyanti, S.Kom.</h3><small class="mb-2 mt-1 block text-[13.5px] font-semibold leading-snug text-link">Kepala Program Keahlian TKJ</small><p class="text-[14.5px] text-muted">Pembina Utama Dewantara IT Club.</p></div></article>
+          <article class="mentor rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] flex gap-4 p-[22px]"><div class="grid h-14 w-14 flex-none place-items-center rounded-full border-2 border-navy font-display text-[22px] font-extrabold bg-blue text-white">I</div><div><h3 class="font-display text-lg font-extrabold leading-tight">Ki Iman Parjito, S.Pd.</h3><small class="mb-2 mt-1 block text-[13.5px] font-semibold leading-snug text-link">Certified MikroTik Trainer</small><p class="text-[14.5px] text-muted">Pengajar infrastruktur jaringan dan instruktur inti praktik lab TKJ.</p></div></article>
+          <article class="mentor rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] flex gap-4 p-[22px]"><div class="grid h-14 w-14 flex-none place-items-center rounded-full border-2 border-navy font-display text-[22px] font-extrabold bg-amber text-navy">P</div><div><h3 class="font-display text-lg font-extrabold leading-tight">Ni Putri Pratiwi, S.Pd.</h3><small class="mb-2 mt-1 block text-[13.5px] font-semibold leading-snug text-link">Pamong Pengajar TKJ</small><p class="text-[14.5px] text-muted">Mendampingi materi administrasi server, dokumentasi sistem, dan manajemen pembelajaran.</p></div></article>
+          <article class="mentor rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] flex gap-4 p-[22px]"><div class="grid h-14 w-14 flex-none place-items-center rounded-full border-2 border-navy font-display text-[22px] font-extrabold bg-lime text-navy">F</div><div><h3 class="font-display text-lg font-extrabold leading-tight">Ki Fauzi Darmawan, S.Kom.</h3><small class="mb-2 mt-1 block text-[13.5px] font-semibold leading-snug text-link">Pamong Pengajar TKJ</small><p class="text-[14.5px] text-muted">Membimbing eksplorasi perangkat keras jaringan dan troubleshooting sistem lab.</p></div></article>
+          <article class="mentor rounded-[20px] border-2 border-edge bg-card shadow-[4px_4px_0_rgb(var(--sh))] transition duration-300 hover:-translate-x-[3px] hover:-translate-y-[5px] hover:shadow-[8px_9px_0_rgb(var(--sh))] flex gap-4 p-[22px]"><div class="grid h-14 w-14 flex-none place-items-center rounded-full border-2 border-navy font-display text-[22px] font-extrabold bg-blue text-white">A</div><div><h3 class="font-display text-lg font-extrabold leading-tight">Ki Ahmad Firmansyah</h3><small class="mb-2 mt-1 block text-[13.5px] font-semibold leading-snug text-link">Pamong Pengajar TKJ</small><p class="text-[14.5px] text-muted">Mengarahkan praktik otomasi, skrip dasar, dan operasional infrastruktur jaringan.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AGENDA ============ -->
+    <section id="agenda" class="py-16 md:py-24">
+      <div class="mx-auto max-w-[1120px] px-[22px]">
+        <div class="sched grid items-center gap-10 rounded-[30px] border-2 border-edge bg-navy p-8 text-white shadow-[8px_8px_0_#1B4DFF] md:p-[52px] lg:grid-cols-[1.1fr_2fr]">
+          <h2 class="max-w-[10ch] font-display text-[clamp(32px,4.6vw,52px)] font-extrabold leading-[1.05] tracking-[-0.025em]">Jadwal rutin lab</h2>
+          <ul class="grid gap-3.5">
+            <li class="flex items-baseline gap-[18px] rounded-2xl border-2 border-white/25 px-5 py-4"><b class="min-w-[72px] text-sm text-lime">Hari</b><span>Setiap hari Sabtu, atau sesuai jadwal klub</span></li>
+            <li class="flex items-baseline gap-[18px] rounded-2xl border-2 border-white/25 px-5 py-4"><b class="min-w-[72px] text-sm text-lime">Waktu</b><span>08.00 – 14.00 WIB</span></li>
+            <li class="flex items-baseline gap-[18px] rounded-2xl border-2 border-white/25 px-5 py-4"><b class="min-w-[72px] text-sm text-lime">Lokasi</b><span>Lab Komputer TKJ SMK Tamansiswa 2 Jakarta</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GABUNG ============ -->
+    <section id="gabung" class="pb-16 md:pb-24">
+      <div class="mx-auto max-w-[1120px] px-[22px]">
+        <div class="join dots rounded-[32px] border-2 border-navy bg-lime px-5 py-[52px] text-center text-navy shadow-[10px_10px_0_rgb(var(--sh))] md:py-[76px]">
+          <h2 class="mx-auto max-w-[16ch] font-display text-[clamp(32px,4.6vw,52px)] font-extrabold leading-[1.05] tracking-[-0.025em]">Siap pasang kabel pertamamu?</h2>
+          <p class="mx-auto mb-[30px] mt-4 max-w-[48ch] text-lg">Daftar jadi anggota DITC. Gratis, tanpa syarat pengalaman, dan lab terbuka setiap Sabtu.</p>
+          <a class="inline-flex items-center justify-center rounded-[14px] border-2 px-[26px] py-[14px] font-semibold transition duration-150 border-navy bg-navy text-white shadow-[4px_4px_0_#1B4DFF] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#1B4DFF]" href="https://docs.google.com/forms/d/e/1FAIpQLSddHNS0xoYC4Gqol7Kh5zM2cW48RZB6Rob79ikMajCGiUmxtQ/viewform" target="_blank" rel="noopener">Daftar jadi anggota</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pb-14 pt-10 text-center text-[14.5px] text-muted">
+    <div class="mx-auto max-w-[1120px] px-[22px]">© 2026 Dewantara IT Club · SMK Tamansiswa 2 Jakarta</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
